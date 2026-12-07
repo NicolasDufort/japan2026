@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Folie</title>
+    <title>Les zinzins !</title>
     <style>
         :root {
             --primary: #ff4757;
             --primary-hover: #ff6b81;
             --bg: #f8f9fa;
-            --card: #ffffff;
+            --card: rgba(255, 255, 255, 0.92);
             --text: #2f3542;
         }
         body {
@@ -21,14 +21,48 @@
             display: flex;
             flex-direction: column;
             align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
         }
+
+        /* Vidéo YouTube en arrière-plan */
+        .bg-video-wrap {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+            background: #000;
+        }
+        .bg-video-wrap::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.35);
+        }
+        .bg-video-wrap iframe,
+        .bg-video-wrap #yt-player {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 177.78vh;
+            height: 100vh;
+            min-width: 100%;
+            min-height: 56.25vw;
+            transform: translate(-50%, -50%);
+            border: 0;
+        }
+
         .container {
+            position: relative;
+            z-index: 1;
             max-width: 500px;
             width: 100%;
             background: var(--card);
+            backdrop-filter: blur(8px);
             padding: 30px;
             border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
             text-align: center;
         }
         h1 { margin-top: 0; font-size: 1.8rem; }
@@ -72,6 +106,7 @@
             font-size: 1rem;
             width: 100%;
             box-sizing: border-box;
+            background: #fff;
         }
         input:focus { border-color: var(--primary); outline: none; }
         .presets {
@@ -141,53 +176,22 @@
             from { opacity: 0; transform: scale(0.8); }
             to { opacity: 1; transform: scale(1); }
         }
-        .bg-video-wrap {
-            position: fixed;
-            inset: 0;
-            z-index: -1;
-            overflow: hidden;
-            pointer-events: none;
-            background: #000;
-        }
-        
-        .bg-video-wrap iframe {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 177.78vh; /* Ratio 16:9 */
-            height: 100vh;
-            min-width: 100%;
-            min-height: 56.25vw;
-            transform: translate(-50%, -50%);
-            border: 0;
-        }
-        
-        .container {
-            position: relative;
-            z-index: 1;
-            background: rgba(255, 255, 255, 0.92); /* Légère transparence optionnelle */
-        }
     </style>
 </head>
 <body>
 
 <div class="bg-video-wrap" aria-hidden="true">
-    <iframe
-        src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&mute=1&loop=1&playlist=dQw4w9WgXcQ&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1"
-        title="Arrière-plan vidéo"
-        allow="autoplay; encrypted-media; picture-in-picture"
-        referrerpolicy="strict-origin-when-cross-origin">
-    </iframe>
+    <div id="yt-player"></div>
 </div>
 
 <div class="container">
-    <h1>T'es formidable d'avoir cliqué !</h1>
-    <p>Et en même temps, je sais pas comment tu me vois si tu me penses capable d'avoir vraiment créé une cagnotte pour financer pour prochain voyage...  😅</p>
-</br><p>Mais maintenant que t'es là, autant me laisser un petit caca mignon !</p>
+    <h1>T'es complètement zinzin d'avoir cliqué !</h1>
+    <p>Tu pensais vraiment que j'oserais vous demander de financer mon prochain voyage ?! 😅.</p>
+    </br><p>Mais maintenant que t'es là, autant me laisser une petite crotte mignonne 💩 !.</p>
 
     <div class="counter-box">
         <span class="counter-number" id="total-hearts">... 💩</span>
-        <span>Objectif : <strong id="goal-display">1000</strong> cœurs</span>
+        <span>Objectif : <strong id="goal-display">1000</strong> crottes</span>
         <div class="progress-bar">
             <div class="progress-fill" id="progress-fill"></div>
         </div>
@@ -210,7 +214,7 @@
             <input type="number" id="amount" min="1" value="5" required style="margin-top: 10px;">
         </div>
 
-        <button type="submit" id="submit-btn">Envoyer mes cacas 💩</button>
+        <button type="submit" id="submit-btn">Envoyer mes crottes 💩</button>
         <div class="status-msg" id="status-msg"></div>
     </form>
 
@@ -255,7 +259,7 @@
         },
         {
             minHearts: 1,
-            title: "💩 Merci pour ton caca !",
+            title: "❤️ Merci pour ta crotte !",
             text: "Chaque geste compte. Voici une petite photo souvenir.",
             img: "https://placehold.co/400x300/1e90ff/white?text=Photo+Merci+1+"
         }
@@ -361,8 +365,45 @@
         }
     });
 
-    // Chargement initial
     loadDonations();
+</script>
+
+<!-- 3. LECTEUR YOUTUBE EN ARRIÈRE-PLAN (MUET AU CHARGEMENT, SON AU PREMIER CLIC) -->
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+    let ytPlayer;
+
+    function onYouTubeIframeAPIReady() {
+        ytPlayer = new YT.Player('yt-player', {
+            videoId: 'dQw4w9WgXcQ',
+            playerVars: {
+                autoplay: 1,
+                mute: 1,
+                loop: 1,
+                playlist: 'dQw4w9WgXcQ',
+                controls: 0,
+                rel: 0,
+                playsinline: 1
+            },
+            events: {
+                onReady: function(event) {
+                    event.target.playVideo();
+                }
+            }
+        });
+    }
+
+    function enableSoundOnce() {
+        if (ytPlayer && typeof ytPlayer.unMute === 'function') {
+            ytPlayer.unMute();
+            ytPlayer.setVolume(100);
+        }
+        document.removeEventListener('click', enableSoundOnce);
+        document.removeEventListener('touchstart', enableSoundOnce);
+    }
+
+    document.addEventListener('click', enableSoundOnce);
+    document.addEventListener('touchstart', enableSoundOnce);
 </script>
 
 </body>
