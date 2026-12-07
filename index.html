@@ -200,7 +200,7 @@
     <form id="heart-form">
         <div>
             <label for="name">Ton prénom ou pseudo</label>
-            <input type="text" id="name" placeholder="Ex: Marie" required>
+            <input type="text" id="name" placeholder="Ex: Nico l'asticot" required>
         </div>
 
         <div>
@@ -397,13 +397,16 @@
         if (ytPlayer && typeof ytPlayer.unMute === 'function') {
             ytPlayer.unMute();
             ytPlayer.setVolume(100);
+            if (typeof ytPlayer.playVideo === 'function') {
+                ytPlayer.playVideo();
+            }
+            document.removeEventListener('click', enableSoundOnce);
+            document.removeEventListener('touchend', enableSoundOnce);
         }
-        document.removeEventListener('click', enableSoundOnce);
-        document.removeEventListener('touchstart', enableSoundOnce);
     }
-
+    
     document.addEventListener('click', enableSoundOnce);
-    document.addEventListener('touchstart', enableSoundOnce);
+    document.addEventListener('touchend', enableSoundOnce, { passive: true });
 </script>
 
 </body>
