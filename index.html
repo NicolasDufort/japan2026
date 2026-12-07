@@ -218,7 +218,7 @@
 <div class="container">
     <h1>T'es complètement zinzin d'avoir cliqué !</h1>
     <p>Tu pensais vraiment que j'oserais vous demander de financer mon prochain voyage ?! 😅.</p>
-    </br><p>Mais maintenant que t'es là, autant me laisser une petite crotte mignonne 💩 !.</p>
+    <br><p>Mais maintenant que t'es là, autant me laisser une petite crotte mignonne 💩 !.</p>
 
     <div class="counter-box">
         <span class="counter-number" id="total-hearts">... 💩</span>
@@ -414,11 +414,16 @@
                 playlist: 'dQw4w9WgXcQ',
                 controls: 0,
                 rel: 0,
-                playsinline: 1
+                playsinline: 1,
+                origin: window.location.origin
             },
             events: {
                 onReady: function(event) {
                     event.target.playVideo();
+                },
+                onError: function() {
+                    document.querySelector('.bg-video-wrap').style.background =
+                        'radial-gradient(circle at top, #ff4757, #1e272e)';
                 }
             }
         });
