@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ma Cagnotte de Cœurs ❤️</title>
+    <title>Folie</title>
     <style>
         :root {
             --primary: #ff4757;
@@ -181,11 +181,12 @@
 </div>
 
 <div class="container">
-    <h1>Soutiens-moi avec des ❤️</h1>
-    <p>Chaque cœur compte ! Débloque une photo exclusive selon ta générosité.</p>
+    <h1>T'es formidable d'avoir cliqué !</h1>
+    <p>Et en même temps, je sais pas comment tu me vois si penses penses que je suis capable d'avoir vraiment créé une cagnotte pour financer pour prochain voyage...</p>
+</br><p>Mais maintenant que t'es là, autant me laisser un petit caca mignon</p>
 
     <div class="counter-box">
-        <span class="counter-number" id="total-hearts">... ❤️</span>
+        <span class="counter-number" id="total-hearts">... 💩</span>
         <span>Objectif : <strong id="goal-display">1000</strong> cœurs</span>
         <div class="progress-bar">
             <div class="progress-fill" id="progress-fill"></div>
@@ -201,15 +202,15 @@
         <div>
             <label for="amount">Nombre de cœurs à donner</label>
             <div class="presets">
-                <button type="button" class="preset-btn" onclick="setAmount(5)">5 ❤️</button>
-                <button type="button" class="preset-btn" onclick="setAmount(20)">20 ❤️</button>
-                <button type="button" class="preset-btn" onclick="setAmount(50)">50 ❤️</button>
-                <button type="button" class="preset-btn" onclick="setAmount(100)">100 ❤️</button>
+                <button type="button" class="preset-btn" onclick="setAmount(5)">5 💩</button>
+                <button type="button" class="preset-btn" onclick="setAmount(20)">20 💩</button>
+                <button type="button" class="preset-btn" onclick="setAmount(50)">50 💩</button>
+                <button type="button" class="preset-btn" onclick="setAmount(100)">100 💩</button>
             </div>
             <input type="number" id="amount" min="1" value="5" required style="margin-top: 10px;">
         </div>
 
-        <button type="submit" id="submit-btn">Envoyer mes cœurs ❤️</button>
+        <button type="submit" id="submit-btn">Envoyer mes cacas 💩</button>
         <div class="status-msg" id="status-msg"></div>
     </form>
 
@@ -236,25 +237,25 @@
     const REWARDS = [
         {
             minHearts: 100,
-            title: "🏆 Palier Légendaire (100+ ❤️)",
+            title: "🏆 Palier Légendaire (100+ 💩)",
             text: "Incroyable ! Voici ma photo la plus exclusive pour te remercier.",
             img: "https://placehold.co/400x300/ff4757/white?text=Photo+Legendaire+100+"
         },
         {
             minHearts: 50,
-            title: "🌟 Palier VIP (50+ ❤️)",
+            title: "🌟 Palier VIP (50+ 💩)",
             text: "Énorme merci ! Tu as débloqué la photo coulisses.",
             img: "https://placehold.co/400x300/ffa502/white?text=Photo+VIP+50+"
         },
         {
             minHearts: 20,
-            title: "💖 Palier Super Fan (20+ ❤️)",
+            title: "💖 Palier Super Fan (20+ 💩)",
             text: "Merci beaucoup pour ce soutien ! Voici un selfie spécial.",
             img: "https://placehold.co/400x300/2ed573/white?text=Photo+Super+Fan+20+"
         },
         {
             minHearts: 1,
-            title: "❤️ Merci pour ton cœur !",
+            title: "💩 Merci pour ton caca !",
             text: "Chaque geste compte. Voici une petite photo souvenir.",
             img: "https://placehold.co/400x300/1e90ff/white?text=Photo+Merci+1+"
         }
@@ -284,7 +285,7 @@
 
     function renderDonations(donationsList) {
         const total = donationsList.reduce((sum, item) => sum + Number(item.amount || 0), 0);
-        document.getElementById('total-hearts').innerText = `${total} ❤️`;
+        document.getElementById('total-hearts').innerText = `${total} 💩`;
 
         const percentage = Math.min((total / GOAL) * 100, 100);
         document.getElementById('progress-fill').style.width = `${percentage}%`;
@@ -300,7 +301,7 @@
         [...donationsList].reverse().slice(0, 10).forEach(d => {
             const div = document.createElement('div');
             div.className = 'donor-item';
-            div.innerHTML = `<span><strong>${escapeHtml(d.name)}</strong></span><span>+${Number(d.amount)} ❤️</span>`;
+            div.innerHTML = `<span><strong>${escapeHtml(d.name)}</strong></span><span>+${Number(d.amount)} 💩</span>`;
             container.appendChild(div);
         });
     }
@@ -314,7 +315,7 @@
             renderDonations(list);
         } catch (err) {
             console.error(err);
-            document.getElementById('total-hearts').innerText = "0 ❤️";
+            document.getElementById('total-hearts').innerText = "0 💩";
             document.getElementById('donors-container').innerHTML =
                 '<p>Vérifie l\'URL Firebase et les règles de Realtime Database.</p>';
         }
