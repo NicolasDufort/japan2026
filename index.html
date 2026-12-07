@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ma Cagnotte de Cœurs ❤️</title>
+    <style>
+        :root {
+            --primary: #ff4757;
+            --primary-hover: #ff6b81;
+            --bg: #f8f9fa;
+            --card: #ffffff;
+            --text: #2f3542;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container {
+            max-width: 500px;
+            width: 100%;
+            background: var(--card);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        h1 { margin-top: 0; font-size: 1.8rem; }
+        .counter-box {
+            background: #ffeaa7;
+            background: linear-gradient(135deg, #fff0f3 0%, #ffe3e8 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        .counter-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: block;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: #eee;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            text-align: left;
+        }
+        label { font-weight: 600; font-size: 0.9rem; }
+        input {
+            padding: 12px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-size: 1rem;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        input:focus { border-color: var(--primary); outline: none; }
+        .presets {
+            display: flex;
+            gap: 10px;
+            justify-content: space-between;
+        }
+        .preset-btn {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #eee;
+            background: white;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+        .preset-btn:hover { border-color: var(--primary); color: var(--primary); }
+        button[type="submit"] {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.1s, background 0.2s;
+        }
+        button[type="submit"]:hover { background: var(--primary-hover); }
+        button[type="submit"]:active { transform: scale(0.98); }
+
+        /* Zone de récompense */
+        #reward-modal {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            border: 2px dashed var(--primary);
+            border-radius: 15px;
+            background: #fffafb;
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        #reward-img {
+            max-width: 100%;
+            border-radius: 10px;
+            margin-top: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .donors-list {
+            margin-top: 30px;
+            text-align: left;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+        .donor-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #f5f5f5;
+        }
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Soutiens-moi avec des ❤️</h1>
+    <p>Chaque cœur compte ! Débloque une photo exclusive selon ta générosité.</p>
+
+    <div class="counter-box">
+        <span class="counter-number" id="total-hearts">0 ❤️</span>
+        <span>Objectif : <strong id="goal-display">1000</strong> cœurs</span>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+    </div>
+
+    <form id="heart-form">
+        <div>
+            <label for="name">Ton prénom ou pseudo</label>
+            <input type="text" id="name" placeholder="Ex: Marie" required>
+        </div>
+
+        <div>
+            <label for="amount">Nombre de cœurs à donner</label>
+            <div class="presets">
+                <button type="button" class="preset-btn" onclick="setAmount(5)">5 ❤️</button>
+                <button type="button" class="preset-btn" onclick="setAmount(20)">20 ❤️</button>
+                <button type="button" class="preset-btn" onclick="setAmount(50)">50 ❤️</button>
+                <button type="button" class="preset-btn" onclick="setAmount(100)">100 ❤️</button>
+            </div>
+            <input type="number" id="amount" min="1" value="5" required style="margin-top: 10px;">
+        </div>
+
+        <button type="submit">Envoyer mes cœurs ❤️</button>
+    </form>
+
+    <!-- Récompense débloquée -->
+    <div id="reward-modal">
+        <h3 id="reward-title">Merci !</h3>
+        <p id="reward-text"></p>
+        <img id="reward-img" src="" alt="Ta récompense">
+    </div>
+
+    <!-- Historique -->
+    <div class="donors-list">
+        <h3>Derniers dons</h3>
+        <div id="donors-container"></div>
+    </div>
+</div>
+
+<script>
+    // CONFIGURATION
+    const GOAL = 1000;
+    
+    // Paliers de récompenses (du plus grand au plus petit)
+    // Remplace les URL par le chemin vers tes photos (ex: "images/photo-or.jpg")
+    const REWARDS = [
+        {
+            minHearts: 100,
+            title: "🏆 Palier Légendaire (100+ ❤️)",
+            text: "Incroyable ! Voici ma photo la plus exclusive pour te remercier.",
+            img: "https://placehold.co/400x300/ff4757/white?text=Photo+Legendaire+100+"
+        },
+        {
+            minHearts: 50,
+            title: "🌟 Palier VIP (50+ ❤️)",
+            text: "Énorme merci ! Tu as débloqué la photo coulisses.",
+            img: "https://placehold.co/400x300/ffa502/white?text=Photo+VIP+50+"
+        },
+        {
+            minHearts: 20,
+            title: "💖 Palier Super Fan (20+ ❤️)",
+            text: "Merci beaucoup pour ce soutien ! Voici un selfie spécial.",
+            img: "https://placehold.co/400x300/2ed573/white?text=Photo+Super+Fan+20+"
+        },
+        {
+            minHearts: 1,
+            title: "❤️ Merci pour ton cœur !",
+            text: "Chaque geste compte. Voici une petite photo souvenir.",
+            img: "https://placehold.co/400x300/1e90ff/white?text=Photo+Merci+1+"
+        }
+    ];
+
+    document.getElementById('goal-display').innerText = GOAL;
+
+    // État initial (stocké en local pour la démo, voir étape 2 pour le rendre global)
+    let donations = JSON.parse(localStorage.getItem('heartDonations')) || [
+        { name: "Alice", amount: 25 },
+        { name: "Thomas", amount: 10 }
+    ];
+
+    function setAmount(val) {
+        document.getElementById('amount').value = val;
+    }
+
+    function updateUI() {
+        const total = donations.reduce((sum, item) => sum + item.amount, 0);
+        document.getElementById('total-hearts').innerText = `${total} ❤️`;
+        
+        const percentage = Math.min((total / GOAL) * 100, 100);
+        document.getElementById('progress-fill').style.width = `${percentage}%`;
+
+        const container = document.getElementById('donors-container');
+        container.innerHTML = '';
+        // Afficher les 10 derniers dons
+        [...donations].reverse().slice(0, 10).forEach(d => {
+            const div = document.createElement('div');
+            div.className = 'donor-item';
+            div.innerHTML = `<span><strong>${escapeHtml(d.name)}</strong></span><span>+${d.amount} ❤️</span>`;
+            container.appendChild(div);
+        });
+    }
+
+    function showReward(name, amount) {
+        const reward = REWARDS.find(r => amount >= r.minHearts);
+        if (reward) {
+            document.getElementById('reward-title').innerText = `Merci ${name} ! (${reward.title})`;
+            document.getElementById('reward-text').innerText = reward.text;
+            document.getElementById('reward-img').src = reward.img;
+            document.getElementById('reward-modal').style.display = 'block';
+        }
+    }
+
+    // Sécurité basique contre l'injection HTML dans les noms
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    document.getElementById('heart-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = document.getElementById('name').value.trim();
+        const amount = parseInt(document.getElementById('amount').value, 10);
+
+        if (!name || amount < 1) return;
+
+        donations.push({ name, amount });
+        localStorage.setItem('heartDonations', JSON.stringify(donations));
+        
+        updateUI();
+        showReward(name, amount);
+        
+        // Réinitialiser le formulaire
+        document.getElementById('name').value = '';
+    });
+
+    // Chargement initial
+    updateUI();
+</script>
+
+</body>
+</html>
